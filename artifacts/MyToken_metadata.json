@@ -128,6 +128,19 @@
 				"type": "function"
 			},
 			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "burn",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
 				"inputs": [],
 				"name": "decimals",
 				"outputs": [
@@ -141,6 +154,24 @@
 				"type": "function"
 			},
 			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "to",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "mint",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
 				"inputs": [],
 				"name": "name",
 				"outputs": [
@@ -148,6 +179,19 @@
 						"internalType": "string",
 						"name": "",
 						"type": "string"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "owner",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
 					}
 				],
 				"stateMutability": "view",
@@ -261,11 +305,11 @@
 	},
 	"sources": {
 		"contracts/erc20-token.sol": {
-			"keccak256": "0xd2235e275f6f58431cf87096e5b9416a26eb191f89e57fef851c4e5842273f95",
+			"keccak256": "0x660fe4a4cb15dc808bb62300c86f72d05975cad3cfffae5265d71baf811dfbcb",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://dd29757b538111d76234f56a4495b1b308ffdb58123fae75e084d3011dc908b9",
-				"dweb:/ipfs/Qme1TnX57Fyiaot36N4h4pfwd3ZGAPT88fL92G1Ai2chnr"
+				"bzz-raw://41efe91729b2393a97513654e042ac7d453ff0c095b553ea7419bf8b0d63e10c",
+				"dweb:/ipfs/Qma62an4HbeUiWUwFZqR48dkVXsVJ8GwP1idoLYY1iwx4a"
 			]
 		}
 	},

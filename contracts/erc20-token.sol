@@ -6,6 +6,7 @@ contract MyToken {
     string public symbol = "KEV";
     uint8 public decimals = 18;
     uint256 public totalSupply;
+    address public owner;
     
     
     mapping(address => uint256) public balanceOf;
@@ -15,9 +16,15 @@ contract MyToken {
     event Approval(address indexed owner, address indexed spender, uint256 value);
 
     constructor() {
+        owner = msg.sender;
         totalSupply = 1000000 * 10**decimals;
         balanceOf[msg.sender] = totalSupply;
         emit Transfer(address(0), msg.sender, totalSupply);
+    }
+
+    modifier onlyOwner(){
+        require(msg.sender == owner, "You are not a owner");
+        _;
     }
 
     function transfer(address to, uint amount) public returns(bool){
@@ -52,6 +59,19 @@ contract MyToken {
         emit Transfer(from, to, amount);
 
         return true;
+    }
+
+    function mint(address to, uint256 amount) external onlyOwner {
+        totalSupply += amount;
+        balanceOf[to] += amount;
+        emit Transfer(address(0), to, amount);
+    }
+
+    function burn(uint256 amount) external {
+        require(balanceOf[msg.sender] >= amount, "Insufficient funds");
+        totalSupply -= amount;
+        balanceOf[msg.sender] -= amount;
+        emit Transfer(msg.sender, address(0), amount);
     }
     
 }
